@@ -46,7 +46,7 @@ export default function DoctorApprovalTable(
             </TableHeader>
 
             <TableBody>
-                {doctors.map((doctor: any) => (
+                {doctors.map((doctor ) => (
                     <TableRow key={doctor.id}>
                         <TableCell>
                             <div className="space-y-1">
@@ -98,7 +98,10 @@ export default function DoctorApprovalTable(
                         </TableCell>
 
                         <TableCell className="text-right">
-                            <DoctorApprovalSheet doctorId={doctor?.id} />
+                            {
+                                doctor.user.emailVerified ? <DoctorApprovalSheet doctorId={doctor?.id} /> : <Badge aria-disabled variant="destructive">Email not verified</Badge>
+                            }
+                            
                         </TableCell>
                     </TableRow>
                 ))}

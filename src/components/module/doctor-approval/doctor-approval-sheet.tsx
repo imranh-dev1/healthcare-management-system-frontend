@@ -88,7 +88,7 @@ export default function DoctorApprovalSheet({
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button disabled={doctor?.verificationStatus !== "PENDING"} variant="outline" size="sm">
                     Review
                 </Button>
             </SheetTrigger>
