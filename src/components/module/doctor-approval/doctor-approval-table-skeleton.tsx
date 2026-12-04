@@ -24,8 +24,8 @@ export default function DoctorApprovalTableSkeleton() {
       </TableHeader>
 
       <TableBody>
-        {Array.from({ length: 6 }).map((_, index) => (
-          <TableRow key={index}>
+        {["doctor", "specialization", "qualification", "experience", "license", "status"].map((rowKey) => (
+          <TableRow key={rowKey}>
             {/* Doctor */}
             <TableCell>
               <div className="space-y-2">

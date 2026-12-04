@@ -85,7 +85,7 @@ export function HeroSlider() {
     const next = currentSlide === totalSlides - 1 ? 0 : currentSlide + 1;
 
     goToSlide(next);
-  }, [currentSlide, goToSlide, isAnimating, totalSlides]);
+  }, [currentSlide, goToSlide, isAnimating]);
 
   const previousSlide = useCallback(() => {
     if (isAnimating) return;
@@ -93,7 +93,7 @@ export function HeroSlider() {
     const previous = currentSlide === 0 ? totalSlides - 1 : currentSlide - 1;
 
     goToSlide(previous);
-  }, [currentSlide, goToSlide, isAnimating, totalSlides]);
+  }, [currentSlide, goToSlide, isAnimating]);
 
   /* ---------------------------------------------------------------------- */
   /* Auto slide                                                            */
@@ -109,7 +109,7 @@ export function HeroSlider() {
     }, AUTO_SLIDE_DELAY);
 
     return () => window.clearInterval(timer);
-  }, [isAnimating, totalSlides]);
+  }, [isAnimating]);
 
   /* ---------------------------------------------------------------------- */
   /* Keyboard navigation                                                   */
