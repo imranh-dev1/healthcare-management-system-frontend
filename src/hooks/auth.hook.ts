@@ -1,42 +1,47 @@
-import { getMe, googleAuthLogin, userLogin, userLogOut, userRegister, userVerifyAccount } from "@/api";
+import {
+  getMe,
+  googleAuthLogin,
+  userLogin,
+  userLogOut,
+  userRegister,
+  userVerifyAccount,
+} from "@/api";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-
-
 export function useRegister() {
-    return useMutation({
-        mutationFn: userRegister
-    })
+  return useMutation({
+    mutationFn: userRegister,
+  });
 }
 
 export function useVerifyAccount() {
-    return useMutation({
-        mutationFn: userVerifyAccount
-    })
+  return useMutation({
+    mutationFn: userVerifyAccount,
+  });
 }
 
 export function useLogin() {
-    return useMutation({
-        mutationFn: userLogin
-    })
+  return useMutation({
+    mutationFn: userLogin,
+  });
 }
 
 export function useLogOut() {
-    return useMutation({
-        mutationFn: userLogOut
-    })
+  return useMutation({
+    mutationFn: userLogOut,
+  });
 }
 
 export function useGoogleAuthLogin() {
-    return useMutation({
-        mutationFn: googleAuthLogin
-    })
+  return useMutation({
+    mutationFn: googleAuthLogin,
+  });
 }
 
 export function useGetMe() {
-    return useQuery({
-        queryKey: ["user"],
-        queryFn: getMe,
-        retry: false
-    })
-} 
+  return useQuery({
+    queryKey: ["user"],
+    queryFn: getMe,
+    retry: false,
+  });
+}

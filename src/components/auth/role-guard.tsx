@@ -8,36 +8,36 @@ import { UserRole } from "@/types";
 import { AccessDenied } from "./access-denied";
 
 interface IProps {
-    children: ReactNode;
-    roles: UserRole[]
+  children: ReactNode;
+  roles: UserRole[];
 }
 
 export default function RoleGuard({ children, roles }: IProps) {
-    const router = useRouter();
+  const router = useRouter();
 
-    const { data, isPending, isError } = useGetMe();
+  const { data, isPending, isError } = useGetMe();
 
-    const user = data?.data;
+  const user = data?.data;
 
-    const isAuthorized = !!user && roles.includes(user.role);
+  const isAuthorized = !!user && roles.includes(user.role);
 
-    useEffect(() => {
-        if (!isPending && (isError || !user)) {
-            router.replace("/login");
-        }
-    }, [isPending, isError, user, router]);
-
-    if (isPending) {
-        return <AuthLoading />
+  useEffect(() => {
+    if (!isPending && (isError || !user)) {
+      router.replace("/login");
     }
+  }, [isPending, isError, user, router]);
 
-    if (isError || !user) {
-        return <AuthLoading label="Redirecting....." />;
-    }
+  if (isPending) {
+    return <AuthLoading />;
+  }
 
-    if (isAuthorized) {
-        return <>{children}</>
-    }
+  if (isError || !user) {
+    return <AuthLoading label="Redirecting....." />;
+  }
 
-    return <AccessDenied />;
+  if (isAuthorized) {
+    return <>{children}</>;
+  }
+
+  return <AccessDenied />;
 }
