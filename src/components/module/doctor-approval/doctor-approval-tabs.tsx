@@ -13,6 +13,7 @@ import DoctorApprovalTable from "./doctor-approval-table";
 import DoctorApprovalTableSkeleton from "./doctor-approval-table-skeleton";
 
 import { DoctorParams, VerificationStatus } from "@/types";
+import useDebounce from "@/hooks/debounce.hook";
 
 const doctorActiveStatus: ["ALL" | VerificationStatus, string][] = [
     ["ALL", "All"],
@@ -25,12 +26,13 @@ export default function DoctorApprovalTabs() {
     const [status, setStatus] = useState<"ALL" | VerificationStatus>("ALL");
 
     const [search, setSearch] = useState("");
+    const debouncedSearch = useDebounce(search);
 
     const queryParams: DoctorParams = {
         page: 1,
         limit: 10,
         ...(status !== "ALL" && { verificationStatus: status }),
-        ...(search.trim() && { searchTerm: search.trim() }),
+        ...(debouncedSearch && { searchTerm: debouncedSearch }),
     };
 
     return (
