@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import DoctorApprovalSheet from "./doctor-approval-sheet";
 import { useSuspenceGetAllDoctors } from "@/hooks";
 import { DoctorParams } from "@/types";
+import { TablePagination } from "@/components/ui/table-pagination";
 
 interface DoctorApprovalTableProps extends DoctorParams {}
 
@@ -25,7 +26,9 @@ export default function DoctorApprovalTable(params: DoctorApprovalTableProps) {
 
   return (
     <Table className="border">
-      <TableCaption>List of doctors awaiting verification.</TableCaption>
+      <TableCaption>
+        <TablePagination />
+        </TableCaption> 
 
       <TableHeader>
         <TableRow className="text-sm font-bold">
