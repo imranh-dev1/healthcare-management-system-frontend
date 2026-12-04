@@ -8,7 +8,14 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 
+const getButtonArray = (totalPages: number) => {
+  return Array.from({ length: totalPages }, (_, index) => index + 1);
+}
+
 export function TablePagination() {
+    const totalPages = 10; 
+
+    
   return (
     <Pagination>
       <PaginationContent>
