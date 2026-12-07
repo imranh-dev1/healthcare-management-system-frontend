@@ -24,7 +24,14 @@ export default function DoctorApprovalTableSkeleton() {
       </TableHeader>
 
       <TableBody>
-        {["doctor", "specialization", "qualification", "experience", "license", "status"].map((rowKey) => (
+        {[
+          "doctor",
+          "specialization",
+          "qualification",
+          "experience",
+          "license",
+          "status",
+        ].map((rowKey) => (
           <TableRow key={rowKey}>
             {/* Doctor */}
             <TableCell>

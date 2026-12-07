@@ -105,8 +105,8 @@ export function LoginForm({
   const { mutate: login, isPending } = useLogin();
   const form = useForm({
     defaultValues: {
-      email: "",
-      password: "",
+      email: "testeradmin@gmail.com",
+      password: "Tester@admin1",
     } satisfies LoginFormValues,
 
     validators: {
