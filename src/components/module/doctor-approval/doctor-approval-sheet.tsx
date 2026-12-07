@@ -22,6 +22,7 @@ import { DoctorApprovalSheetSkeleton } from "./doctor-approval-sheet-skeleton";
 import { ApprovedDoctor } from "@/types";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface DoctorApprovalSheetProps {
   doctorId: string;
@@ -33,7 +34,7 @@ export default function DoctorApprovalSheet({
   const [open, setOpen] = useState(false);
   const [showReject, setShowReject] = useState(false);
   const [rejectionReason, setRejectionReason] = useState("");
-
+  const queryClient = useQueryClient();
   const { data, isLoading } = useGetSingleDoctor({ doctorId }, open);
   const { mutateAsync: approveDoctor, isPending } = useApprovedDoctor();
 
@@ -47,7 +48,8 @@ export default function DoctorApprovalSheet({
 
     await approveDoctor(approvedPayload, {
       onSuccess: () => {
-        toast.success("Doctor approved successfully");
+        toast.success("Doctor approved successfully"); 
+      queryClient.invalidateQueries({ queryKey: ["doctors"] }); 
         setOpen(false);
       },
       onError: (err) => {
@@ -80,14 +82,11 @@ export default function DoctorApprovalSheet({
     });
   };
 
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          disabled={doctor?.verificationStatus !== "PENDING"}
-          variant="outline"
-          size="sm"
-        >
+        <Button variant="outline" size="sm">
           Review
         </Button>
       </SheetTrigger>
@@ -174,9 +173,8 @@ export default function DoctorApprovalSheet({
                       label="Experience"
                       value={
                         doctor?.experinenceYears
-                          ? `${doctor.experinenceYears} ${
-                              doctor.experinenceYears === 1 ? "year" : "years"
-                            } `
+                          ? `${doctor.experinenceYears} ${doctor.experinenceYears === 1 ? "year" : "years"
+                          } `
                           : undefined
                       }
                     />
@@ -212,77 +210,82 @@ export default function DoctorApprovalSheet({
               </div>
             </div>
 
+
+
             {/* Footer */}
-            <SheetFooter className="shrink-0 border-t bg-background pt-4">
-              {!showReject ? (
-                <div className="flex w-full gap-3">
-                  {/* Reject */}
-                  <Button
-                    variant="destructive"
-                    className="flex-1"
-                    onClick={() => setShowReject(true)}
-                    disabled={isPending}
-                  >
-                    <X className="mr-2 size-4" />
-                    Reject
-                  </Button>
-
-                  {/* Approve */}
-                  <Button
-                    className="flex-1"
-                    onClick={handleApprove}
-                    disabled={isPending}
-                  >
-                    {isPending ? (
-                      <>
-                        <Spinner className="mr-2" />
-                        Approving...
-                      </>
-                    ) : (
-                      <>
-                        <Check className="mr-2 size-4" />
-                        Approve
-                      </>
-                    )}
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex w-full gap-3">
-                  {/* Cancel */}
-                  <Button
-                    variant="outline"
-                    className="flex-1"
-                    onClick={() => {
-                      setShowReject(false);
-                      setRejectionReason("");
-                    }}
-                    disabled={isPending}
-                  >
-                    Cancel
-                  </Button>
-
-                  {/* Confirm Rejection */}
-                  <Button
-                    variant="destructive"
-                    className="flex-1"
-                    disabled={!rejectionReason.trim() || isPending}
-                    onClick={handleReject}
-                  >
-                    {isPending ? (
-                      <>
-                        <Spinner className="mr-2" />
-                        Rejecting...
-                      </>
-                    ) : (
-                      <>
+            {
+              doctor?.verificationStatus === "PENDING" && (
+                <SheetFooter className="shrink-0 border-t bg-background pt-4">
+                  {!showReject ? (
+                    <div className="flex w-full gap-3">
+                      {/* Reject */}
+                      <Button
+                        variant="destructive"
+                        className="flex-1"
+                        onClick={() => setShowReject(true)}
+                        disabled={isPending}
+                      >
                         <X className="mr-2 size-4" />
-                        Confirm Rejection
-                      </>
-                    )}
-                  </Button>
-                </div>
-              )}
-            </SheetFooter>
+                        Reject
+                      </Button>
+
+                      {/* Approve */}
+                      <Button
+                        className="flex-1"
+                        onClick={handleApprove}
+                        disabled={isPending}
+                      >
+                        {isPending ? (
+                          <>
+                            <Spinner className="mr-2" />
+                            Approving...
+                          </>
+                        ) : (
+                          <>
+                            <Check className="mr-2 size-4" />
+                            Approve
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="flex w-full gap-3">
+                      {/* Cancel */}
+                      <Button
+                        variant="outline"
+                        className="flex-1"
+                        onClick={() => {
+                          setShowReject(false);
+                          setRejectionReason("");
+                        }}
+                        disabled={isPending}
+                      >
+                        Cancel
+                      </Button>
+
+                      {/* Confirm Rejection */}
+                      <Button
+                        variant="destructive"
+                        className="flex-1"
+                        disabled={!rejectionReason.trim() || isPending}
+                        onClick={handleReject}
+                      >
+                        {isPending ? (
+                          <>
+                            <Spinner className="mr-2" />
+                            Rejecting...
+                          </>
+                        ) : (
+                          <>
+                            <X className="mr-2 size-4" />
+                            Confirm Rejection
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  )}
+                </SheetFooter>)
+            }
           </>
         )}
       </SheetContent>
