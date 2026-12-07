@@ -48,6 +48,10 @@ export function TablePagination({
     return pages;
   };
 
+  if (totalPages <= 1) {
+    return null;
+  }
+
   return (
     <Pagination>
       <PaginationContent>
