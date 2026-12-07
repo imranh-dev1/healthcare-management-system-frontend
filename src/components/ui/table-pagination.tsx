@@ -8,11 +8,18 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { useState } from "react";
 
-export function TablePagination({totalPages}: {totalPages: number}) {
-  const [page, setPage] = useState(1); 
+interface TablePaginationProps {
+  page: number;
+  totalPages: number;
+  handlePageChange: (page: number) => void;
+}
 
+export function TablePagination({
+  page,
+  totalPages,
+  handlePageChange,
+}: TablePaginationProps) {
   const getVisiblePages = () => {
     const pages: (number | "start-ellipsis" | "end-ellipsis")[] = [];
 
@@ -47,7 +54,7 @@ export function TablePagination({totalPages}: {totalPages: number}) {
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+            onClick={() => handlePageChange(Math.max(1, page - 1))}
             className={
               page === 1
                 ? "pointer-events-none opacity-40"
@@ -62,7 +69,7 @@ export function TablePagination({totalPages}: {totalPages: number}) {
               <PaginationEllipsis />
             ) : (
               <PaginationLink
-                onClick={() => setPage(item)}
+                onClick={() => handlePageChange(item)}
                 isActive={page === item}
                 className="cursor-pointer"
               >
@@ -75,7 +82,7 @@ export function TablePagination({totalPages}: {totalPages: number}) {
         <PaginationItem>
           <PaginationNext
             onClick={() =>
-              setPage((prev) => Math.min(totalPages, prev + 1))
+              handlePageChange(Math.min(totalPages, page + 1))
             }
             className={
               page === totalPages

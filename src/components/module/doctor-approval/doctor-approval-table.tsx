@@ -16,10 +16,16 @@ import DoctorApprovalSheet from "./doctor-approval-sheet";
 import { useSuspenceGetAllDoctors } from "@/hooks";
 import { DoctorParams } from "@/types";
 import { TablePagination } from "@/components/ui/table-pagination";
+import { Dispatch, SetStateAction } from "react";
 
-interface DoctorApprovalTableProps extends DoctorParams {}
+interface DoctorApprovalTableProps extends DoctorParams {
+  handlePageChange?: Dispatch<SetStateAction<number>>;
+}
 
-export default function DoctorApprovalTable(params: DoctorApprovalTableProps) {
+export default function DoctorApprovalTable({
+  handlePageChange,
+  ...params
+}: DoctorApprovalTableProps) {
   const { data } = useSuspenceGetAllDoctors(params);
 
   const doctors = data?.data;
@@ -104,7 +110,11 @@ export default function DoctorApprovalTable(params: DoctorApprovalTableProps) {
         </TableFooter>
       </Table>
 
-      <TablePagination totalPages={data?.meta?.totalPages || 0} />
+      <TablePagination
+        page={params.page ?? 1}
+        totalPages={data?.meta?.totalPages || 0}
+        handlePageChange={(page) => handlePageChange?.(page)}
+      />
     </div>
   );
 }

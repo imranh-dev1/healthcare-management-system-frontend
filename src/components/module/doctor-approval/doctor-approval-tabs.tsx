@@ -20,12 +20,12 @@ const doctorActiveStatus: ["ALL" | VerificationStatus, string][] = [
 
 export default function DoctorApprovalTabs() {
   const [status, setStatus] = useState<"ALL" | VerificationStatus>("ALL");
-
+const [page, setPage] = useState(1); 
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search);
 
   const queryParams: DoctorParams = {
-    page: 1,
+    page,
     limit: 10,
     ...(status !== "ALL" && { verificationStatus: status }),
     ...(debouncedSearch && { searchTerm: debouncedSearch }),
@@ -62,7 +62,7 @@ export default function DoctorApprovalTabs() {
       </div>
 
       <Suspense fallback={<DoctorApprovalTableSkeleton />}>
-        <DoctorApprovalTable {...queryParams} />
+        <DoctorApprovalTable {...queryParams} handlePageChange={setPage} />
       </Suspense>
     </div>
   );
