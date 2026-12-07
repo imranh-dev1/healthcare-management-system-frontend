@@ -138,7 +138,7 @@ function getDashboardPath(role: UserRole) {
 
     case "ADMIN":
     case "SUPER_ADMIN":
-      return "/admin/dashboard";
+      return "/admin";
 
     default:
       return "/";
@@ -538,13 +538,13 @@ function UserMenu({ user, onLogout, light = false }: UserMenuProps) {
         <DropdownMenuSeparator />
 
         {/* Dashboard */}
-        <DropdownMenuItem onClick={() => router.push(dashboardPath)}>
+        <DropdownMenuItem className="cursor-pointer" onClick={() => router.push(dashboardPath)}>
           <LayoutDashboard className="mr-2 size-4" />
           Dashboard
         </DropdownMenuItem>
 
         {/* Profile */}
-        <DropdownMenuItem onClick={() => router.push("/profile")}>
+        <DropdownMenuItem className="cursor-pointer" onClick={() => router.push("/profile")}>
           <User className="mr-2 size-4" />
           My Profile
         </DropdownMenuItem>
@@ -554,7 +554,7 @@ function UserMenu({ user, onLogout, light = false }: UserMenuProps) {
         {/* Logout */}
         <DropdownMenuItem
           onClick={onLogout}
-          className="text-destructive focus:text-destructive"
+          className="text-destructive focus:text-destructive cursor-pointer"
         >
           <LogOut className="mr-2 size-4" />
           Log out
