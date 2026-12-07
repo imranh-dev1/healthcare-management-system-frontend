@@ -104,7 +104,7 @@ export default function DoctorApprovalTable(params: DoctorApprovalTableProps) {
         </TableFooter>
       </Table>
 
-      <TablePagination />
+      <TablePagination totalPages={data?.meta?.totalPages || 0} />
     </div>
   );
 }

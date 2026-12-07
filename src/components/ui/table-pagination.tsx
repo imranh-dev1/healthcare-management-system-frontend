@@ -10,10 +10,8 @@ import {
 } from "@/components/ui/pagination";
 import { useState } from "react";
 
-export function TablePagination() {
-  const [page, setPage] = useState(1);
-
-  const totalPages = 20;
+export function TablePagination({totalPages}: {totalPages: number}) {
+  const [page, setPage] = useState(1); 
 
   const getVisiblePages = () => {
     const pages: (number | "start-ellipsis" | "end-ellipsis")[] = [];
