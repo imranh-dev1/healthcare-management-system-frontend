@@ -20,7 +20,7 @@ const doctorActiveStatus: ["ALL" | VerificationStatus, string][] = [
 
 export default function DoctorApprovalTabs() {
   const [status, setStatus] = useState<"ALL" | VerificationStatus>("ALL");
-const [page, setPage] = useState(1); 
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search);
 

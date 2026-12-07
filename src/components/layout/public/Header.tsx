@@ -538,13 +538,19 @@ function UserMenu({ user, onLogout, light = false }: UserMenuProps) {
         <DropdownMenuSeparator />
 
         {/* Dashboard */}
-        <DropdownMenuItem className="cursor-pointer" onClick={() => router.push(dashboardPath)}>
+        <DropdownMenuItem
+          className="cursor-pointer"
+          onClick={() => router.push(dashboardPath)}
+        >
           <LayoutDashboard className="mr-2 size-4" />
           Dashboard
         </DropdownMenuItem>
 
         {/* Profile */}
-        <DropdownMenuItem className="cursor-pointer" onClick={() => router.push("/profile")}>
+        <DropdownMenuItem
+          className="cursor-pointer"
+          onClick={() => router.push("/profile")}
+        >
           <User className="mr-2 size-4" />
           My Profile
         </DropdownMenuItem>

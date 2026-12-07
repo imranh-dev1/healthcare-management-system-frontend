@@ -1,4 +1,3 @@
-
 import {
   Pagination,
   PaginationContent,
@@ -56,9 +55,7 @@ export function TablePagination({
           <PaginationPrevious
             onClick={() => handlePageChange(Math.max(1, page - 1))}
             className={
-              page === 1
-                ? "pointer-events-none opacity-40"
-                : "cursor-pointer"
+              page === 1 ? "pointer-events-none opacity-40" : "cursor-pointer"
             }
           />
         </PaginationItem>
@@ -81,9 +78,7 @@ export function TablePagination({
 
         <PaginationItem>
           <PaginationNext
-            onClick={() =>
-              handlePageChange(Math.min(totalPages, page + 1))
-            }
+            onClick={() => handlePageChange(Math.min(totalPages, page + 1))}
             className={
               page === totalPages
                 ? "pointer-events-none opacity-40"
