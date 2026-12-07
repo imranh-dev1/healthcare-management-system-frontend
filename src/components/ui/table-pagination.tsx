@@ -1,3 +1,4 @@
+
 import {
   Pagination,
   PaginationContent,
@@ -9,21 +10,38 @@ import {
 } from "@/components/ui/pagination";
 import { useState } from "react";
 
-const getButtonArray = (totalPages: number) => {
-  return Array.from({ length: totalPages }, (_, index) => index + 1);
-};
-
 export function TablePagination() {
   const [page, setPage] = useState(1);
 
-  const totalPages = 3;
+  const totalPages = 20;
 
-  const handlePrevious = () => {
-    setPage((prev) => Math.max(prev - 1, 1));
-  };
+  const getVisiblePages = () => {
+    const pages: (number | "start-ellipsis" | "end-ellipsis")[] = [];
 
-  const handleNext = () => {
-    setPage((prev) => Math.min(prev + 1, totalPages));
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    pages.push(1);
+
+    if (page > 3) {
+      pages.push("start-ellipsis");
+    }
+
+    const start = Math.max(2, page - 1);
+    const end = Math.min(totalPages - 1, page + 1);
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (page < totalPages - 2) {
+      pages.push("end-ellipsis");
+    }
+
+    pages.push(totalPages);
+
+    return pages;
   };
 
   return (
@@ -31,31 +49,39 @@ export function TablePagination() {
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            onClick={handlePrevious}
+            onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             className={
-              page === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"
+              page === 1
+                ? "pointer-events-none opacity-40"
+                : "cursor-pointer"
             }
           />
         </PaginationItem>
 
-        {getButtonArray(totalPages).map((item) => (
+        {getVisiblePages().map((item) => (
           <PaginationItem key={item}>
-            <PaginationLink
-              onClick={() => setPage(item)}
-              isActive={page === item}
-              className="cursor-pointer text-primary"
-            >
-              {item}
-            </PaginationLink>
+            {typeof item !== "number" ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink
+                onClick={() => setPage(item)}
+                isActive={page === item}
+                className="cursor-pointer"
+              >
+                {item}
+              </PaginationLink>
+            )}
           </PaginationItem>
         ))}
 
         <PaginationItem>
           <PaginationNext
-            onClick={handleNext}
+            onClick={() =>
+              setPage((prev) => Math.min(totalPages, prev + 1))
+            }
             className={
               page === totalPages
-                ? "pointer-events-none opacity-50 "
+                ? "pointer-events-none opacity-40"
                 : "cursor-pointer"
             }
           />
